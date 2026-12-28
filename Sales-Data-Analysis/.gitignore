@@ -1,0 +1,21 @@
+# Source data: never publish without the right to do so
+*.xlsx
+*.xls
+*.csv
+
+# Power BI local and temporary files
+.pbi/
+cache.abf
+localSettings.json
+*.pbix.tmp
+~$*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# The PBIX embeds the imported data, including contact details.
+# Delete the next line ONLY after confirming you may publish that data.
+PowerBI/*.pbix

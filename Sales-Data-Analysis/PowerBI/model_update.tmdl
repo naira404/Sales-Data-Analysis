@@ -1,0 +1,150 @@
+createOrReplace
+
+	relationship 'AutoDetected_c341be30-3cff-4586-ae35-5588a3131f6a'
+		isActive: false
+		fromColumn: dim_geo.region
+		toColumn: security.region
+
+	relationship 'c8ff7727-94c3-da98-4798-cd6ac8702d79'
+		fromColumn: fact_campaign_spend.date
+		toColumn: dim_date.date
+
+	relationship '17b555d0-4450-0ef7-1796-f654b908dc35'
+		fromColumn: fact_order_process.order_date
+		toColumn: dim_date.date
+
+	relationship '27ce4feb-cac9-a541-031b-66f7e4009be1'
+		fromColumn: fact_sales_targets.month_date
+		toColumn: dim_date.date
+
+	relationship fact_sales_ship_geo
+		fromColumn: fact_sales.ship_geo_key
+		toColumn: dim_geo.geo_key
+
+	relationship fact_sales_bill_geo
+		isActive: false
+		fromColumn: fact_sales.bill_geo_key
+		toColumn: dim_geo.geo_key
+
+	relationship fact_promotion_product
+		fromColumn: fact_promotion_coverage.product_key
+		toColumn: dim_products.product_key
+
+	ref table _measure
+
+		measure 'Total Sales' =
+				SUM ( fact_sales[line_total] )
+			formatString: #,0.00
+
+		measure 'Total Orders' =
+				DISTINCTCOUNT ( fact_sales[order_id] )
+			formatString: #,0
+
+		measure 'Units Sold' =
+				SUM ( fact_sales[quantity] )
+			formatString: #,0
+
+		measure 'Total Cost' =
+				SUMX ( fact_sales, fact_sales[quantity] * fact_sales[unit_cost] )
+			formatString: #,0.00
+
+		measure 'Gross Profit' =
+				[Total Sales] - [Total Cost]
+			formatString: #,0.00
+
+		measure 'Profit Margin %' =
+				DIVIDE ( [Gross Profit], [Total Sales] )
+			formatString: 0.0%
+
+		measure 'Average Order Value' =
+				DIVIDE ( [Total Sales], [Total Orders] )
+			formatString: #,0.00
+
+		measure 'Average Selling Price' =
+				DIVIDE ( [Total Sales], [Units Sold] )
+			formatString: #,0.00
+
+		measure 'Total Target' =
+				VAR DaysShown = COUNTROWS ( dim_date )
+				VAR DaysInMonths = CALCULATE ( COUNTROWS ( dim_date ), ALL ( dim_date ), VALUES ( dim_date[year_month] ) )
+				VAR Unsupported =
+				    ISCROSSFILTERED ( dim_products ) || ISCROSSFILTERED ( dim_customer )
+				        || ISCROSSFILTERED ( dim_geo ) || ISCROSSFILTERED ( dim_order_flags )
+				        || DaysShown < DaysInMonths
+				RETURN IF ( NOT Unsupported, SUM ( fact_sales_targets[target_revenue] ) )
+			formatString: #,0
+
+		measure 'Sales Variance' =
+				IF ( NOT ISBLANK ( [Total Target] ), [Total Sales] - [Total Target] )
+			formatString: #,0.00
+
+		measure 'Target Achievement %' =
+				IF ( NOT ISBLANK ( [Total Target] ), DIVIDE ( [Total Sales], [Total Target] ) )
+			formatString: 0.0%
+
+		measure 'YTD Sales' =
+				VAR LastSale = CALCULATE ( MAX ( fact_sales[order_date] ), ALL ( fact_sales ) )
+				RETURN IF ( MIN ( dim_date[date] ) <= LastSale, TOTALYTD ( [Total Sales], dim_date[date] ) )
+			formatString: #,0.00
+
+		measure 'MTD Sales' =
+				VAR LastSale = CALCULATE ( MAX ( fact_sales[order_date] ), ALL ( fact_sales ) )
+				RETURN IF ( MIN ( dim_date[date] ) <= LastSale, TOTALMTD ( [Total Sales], dim_date[date] ) )
+			formatString: #,0.00
+
+		measure 'Previous Month Sales' =
+				IF ( HASONEVALUE ( dim_date[year_month] ), CALCULATE ( [Total Sales], PREVIOUSMONTH ( dim_date[date] ) ) )
+			formatString: #,0.00
+
+		measure 'MoM Growth %' =
+				VAR Prior = [Previous Month Sales]
+				RETURN IF ( NOT ISBLANK ( [Total Sales] ), DIVIDE ( [Total Sales] - Prior, Prior ) )
+			formatString: 0.0%
+
+		measure 'Previous Year Sales' =
+				VAR LastSale = CALCULATE ( MAX ( fact_sales[order_date] ), ALL ( fact_sales ) )
+				VAR Comparable = FILTER ( VALUES ( dim_date[date] ), dim_date[date] <= LastSale )
+				RETURN IF ( HASONEVALUE ( dim_date[year] ), CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( Comparable ) ) )
+			formatString: #,0.00
+
+		measure 'YoY Growth %' =
+				VAR Prior = [Previous Year Sales]
+				RETURN IF ( NOT ISBLANK ( [Total Sales] ), DIVIDE ( [Total Sales] - Prior, Prior ) )
+			formatString: 0.0%
+
+		measure 'Closing Stock' =
+				VAR LastSnapshot = CALCULATE ( MAX ( fact_inventory[month_date] ), REMOVEFILTERS ( dim_products ) )
+				RETURN CALCULATE ( SUM ( fact_inventory[stock_qty] ), dim_date[date] = LastSnapshot )
+			formatString: #,0
+
+		measure 'Campaign Spend' =
+				SUM ( fact_campaign_spend[spend] )
+			formatString: #,0.00
+
+		measure Impressions =
+				SUM ( fact_campaign_spend[impressions] )
+			formatString: #,0
+
+		measure Clicks =
+				SUM ( fact_campaign_spend[clicks] )
+			formatString: #,0
+
+		measure 'CTR %' =
+				DIVIDE ( [Clicks], [Impressions] )
+			formatString: 0.00%
+
+		measure 'Cost per Click' =
+				DIVIDE ( [Campaign Spend], [Clicks] )
+			formatString: #,0.00
+
+		measure 'Campaign Budget' =
+				SUM ( dim_campaign[budget] )
+			formatString: #,0
+
+		measure 'Budget Used %' =
+				IF ( NOT ISCROSSFILTERED ( dim_date ), DIVIDE ( [Campaign Spend], [Campaign Budget] ) )
+			formatString: 0.0%
+
+		measure 'Promoted Products' =
+				CALCULATE ( DISTINCTCOUNT ( fact_promotion_coverage[product_key] ), fact_promotion_coverage[product_key] > 0 )
+			formatString: #,0
