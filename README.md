@@ -1,7 +1,7 @@
 # Sales Data Analysis with Power BI
 
 <p align="center">
-  <img src="Screenshots/dashboard-preview.png" alt="Static Python-generated preview of sales, profit, target and product results" width="100%">
+  <img src="/dashboard-preview.png" alt="Static Python-generated preview of sales, profit, target and product results" width="100%">
 </p>
 
 <p align="center">
