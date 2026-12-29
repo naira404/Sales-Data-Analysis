@@ -61,7 +61,7 @@ Details: [Data_Cleaning.md](Sales-Data-Analysis/Documentation/Data_Cleaning.md)
 
 Dimensions: `dim_date`, `dim_customer`, `dim_products`, `dim_geo`, `dim_order_flags`, `dim_campaign`.
 
-The fact tables share dimensions, so this is a fact constellation built on star-schema principles. Details: [Data_Model.md](Documentation/Data_Model.md)
+The fact tables share dimensions, so this is a fact constellation built on star-schema principles. Details: [Data_Model.md](Sales-Data-Analysis/Documentation/Data_Model.md)
 
 ## DAX Measures
 | Area | Examples |
@@ -71,7 +71,7 @@ The fact tables share dimensions, so this is a fact constellation built on star-
 | Time intelligence | YTD Sales, MoM Growth %, YoY Growth % |
 | Inventory and campaigns | Closing Stock, CTR %, Cost per Click |
 
-Formulas and explanations: [DAX_Measures.md](Documentation/DAX_Measures.md)
+Formulas and explanations: [DAX_Measures.md](Sales-Data-Analysis/Documentation/DAX_Measures.md)
 
 ## Dashboard Features
 - Five pages, each built around business questions.
@@ -86,14 +86,14 @@ Formulas and explanations: [DAX_Measures.md](Documentation/DAX_Measures.md)
 - **Margin is consistent across categories.** Overall 36.9%; categories (excluding UNKNOWN) range 35.7% to 38.2%.
 - **Customer regions moved in opposite directions.** Jan-Oct, Middle East 63,456 to 18,391; Asia Pacific 29,321 to 74,526.
 
-More evidence and recommendations: [Business_Insights.md](Documentation/Business_Insights.md)
+More evidence and recommendations: [Business_Insights.md](Sales-Data-Analysis/Documentation/Business_Insights.md)
 
 ## Project Screenshots
 ### Main dashboard
-![Sales overview dashboard](Screenshots/dashboard.png)
+![Sales overview dashboard](Sales-Data-Analysis/Screenshots/dashboard.png)
 
 ### Data model
-![Data model relationships](Screenshots/data_model.png)
+![Data model relationships](Sales-Data-Analysis/Screenshots/data_model.png)
 
 ## How to Open and Run the Project
 Requirements: Windows and Power BI Desktop (June 2026 or later).
