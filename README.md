@@ -88,13 +88,6 @@ Formulas and explanations: [DAX_Measures.md](Sales-Data-Analysis/Documentation/D
 
 More evidence and recommendations: [Business_Insights.md](Sales-Data-Analysis/Documentation/Business_Insights.md)
 
-## Project Screenshots
-### Main dashboard
-![Sales overview dashboard](Sales-Data-Analysis/Screenshots/dashboard.png)
-
-### Data model
-![Data model relationships](Sales-Data-Analysis/Screenshots/data_model.png)
-
 ## How to Open and Run the Project
 Requirements: Windows and Power BI Desktop (June 2026 or later).
 
