@@ -47,7 +47,7 @@ Power BI Desktop, Power Query (M), DAX, TMDL, Microsoft Excel.
 - Aggregated shipments and payments to one row per order before merging.
 - Unpivoted inventory months and split the promoted SKU list.
 
-Details: [Data_Cleaning.md](Documentation/Data_Cleaning.md)
+Details: [Data_Cleaning.md](Sales-Data-Analysis/Documentation/Data_Cleaning.md)
 
 ## Data Modeling (Star Schema)
 | Fact table | Grain (one row per) |
