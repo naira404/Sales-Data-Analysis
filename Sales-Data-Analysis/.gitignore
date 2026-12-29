@@ -1,4 +1,4 @@
-# Source data: never publish without the right to do so
+﻿# Source data: never publish without the right to do so
 *.xlsx
 *.xls
 *.csv
@@ -18,4 +18,3 @@ desktop.ini
 
 # The PBIX embeds the imported data, including contact details.
 # Delete the next line ONLY after confirming you may publish that data.
-PowerBI/*.pbix
